@@ -16,6 +16,19 @@ let running = false;
 let frameId;
 let lastTime = -1;
 
+const colors = {
+    Thumb_Up: "orange",
+    Thumb_Down: "black",
+    Closed_Fist: "gray",
+    Open_Palm: "blue",
+    Pointing_Up: "purple",
+    Victory: "gold",
+    ILoveYou: "pink",
+
+}
+
+
+
 // AIモデルの準備
 async function setupAI() {
     const vision = await FilesetResolver.forVisionTasks(
@@ -85,6 +98,8 @@ function detectGesture() {
             // 認識結果を表示
             result.textContent = hand.categoryName;
             score.textContent = Math.round(hand.score * 100) + "%";
+
+            changeBackground(hand.categoryName)
         } else {
             result.textContent = "未認識";
             score.textContent = "";
@@ -111,6 +126,14 @@ function stopCamera() {
     startButton.disabled = false;
     stopButton.disabled = true;
 }
+
+    // ジェスチャーによる背景色の変更
+    function changeBackground(gesture) {
+        const color = colors[gesture];
+        if (color) {
+            document.body.style.backgroundColor =  color;
+        }
+    }
 
 startButton.addEventListener("click", startCamera);
 stopButton.addEventListener("click", stopCamera);
