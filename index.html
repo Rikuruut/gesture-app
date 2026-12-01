@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AIジェスチャー認識</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1>AIジェスチャー認識</h1>
+    <p>カメラに手を映してください。</p>
+    <video id="camera" autoplay playsinline muted></video>
+    <h2 id="result">未認識</h2>
+    <p id="score"></p>
+    <p id="status">カメラ停止中</p>
+    <button id="start">カメラ起動</button>
+    <button id="stop">カメラ停止</button>
+    <script type="module" src="script.js"></script>
+
+</body>
+
+</html>
