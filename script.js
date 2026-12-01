@@ -1,7 +1,7 @@
 import {
     GestureRecognizer,
     FilesetResolver
-} from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.22/vision_bundle.mjs";
+} from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/vision_bundle.mjs";
 
 const camera = document.querySelector("#camera");
 const result = document.querySelector("#result");
@@ -19,7 +19,7 @@ let lastTime = -1;
 // AIモデルの準備
 async function setupAI() {
     const vision = await FilesetResolver.forVisionTasks(
-        "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.22/wasm"
+        "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/wasm"
     );
 
     recognizer = await GestureRecognizer.createFromOptions(vision, {
