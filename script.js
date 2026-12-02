@@ -16,6 +16,16 @@ let running = false;
 let frameId;
 let lastTime = -1;
 
+const names ={
+    Thumb_Up: "いいね",
+    Thumb_Down: "よくないね",
+    Closed_Fist: "グー",
+    Open_Palm: "パー",
+    Pointing_Up: "指差し",
+    Victory: "ピース",
+    ILoveYou: "アイラブユー",
+
+}
 const colors = {
     Thumb_Up: "orange",
     Thumb_Down: "black",
@@ -96,7 +106,7 @@ function detectGesture() {
 
         if (hand) {
             // 認識結果を表示
-            result.textContent = hand.categoryName;
+            result.textContent = names[hand.categoryName] || hand.categoryName;
             score.textContent = Math.round(hand.score * 100) + "%";
 
             changeBackground(hand.categoryName)
