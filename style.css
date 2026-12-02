@@ -1,26 +1,127 @@
+* {
+    box-sizing: border-box;
+}
+
 body {
+    margin: 0;
     font-family: sans-serif;
     text-align: center;
     background-color: #f0f4f8;
-    padding: 20px;
+    transition: background-color 0.5s;
+    touch-action: manipulation;
+}
+
+/* 画面の高さに収める（下のボタン分の余白を確保） */
+.app {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 100dvh;
+    padding: 12px 12px calc(88px + env(safe-area-inset-bottom));
+}
+
+/* 背景色が変わっても文字が読めるよう、白い半透明の板に載せる */
+.panel {
+    margin: 0;
+    padding: 8px 12px;
+    background-color: rgba(255, 255, 255, 0.85);
+    border-radius: 12px;
+    color: #222;
+}
+
+.panel h1 {
+    margin: 0 0 4px;
+    font-size: clamp(18px, 5vw, 24px);
+}
+
+.panel p {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* カメラ映像と、その上に重ねる認識結果 */
+.stage {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
 }
 
 video {
+    display: block;
     width: 100%;
-    max-width: 480px;
+    height: 100%;
+    min-height: 240px;
+    object-fit: cover;
     background-color: #222;
     border-radius: 12px;
     transform: scaleX(-1);
 }
 
+.overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 12px;
+    color: #fff;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.6));
+    border-radius: 0 0 12px 12px;
+}
+
 #result {
-    font-size: 36px;
-    color: #1565c0;
+    margin: 0;
+    font-size: clamp(28px, 10vw, 48px);
+}
+
+#score {
+    margin: 0;
+    font-size: clamp(16px, 5vw, 22px);
+}
+
+/* 親指で押しやすい、画面下に固定したボタン */
+.controls {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    gap: 8px;
+    padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+    background-color: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.15);
 }
 
 button {
-    padding: 12px 20px;
-    margin: 5px;
-    font-size: 16px;
+    flex: 1;
+    min-height: 56px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #fff;
+    background-color: #1565c0;
+    border: none;
+    border-radius: 12px;
     cursor: pointer;
+}
+
+button:disabled {
+    background-color: #aaa;
+    cursor: not-allowed;
+}
+
+#stop {
+    background-color: #c62828;
+}
+
+#stop:disabled {
+    background-color: #aaa;
+}
+
+#switch {
+    flex: 0 0 64px;
+    background-color: #455a64;
+    font-size: 24px;
 }

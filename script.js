@@ -9,7 +9,9 @@ const score = document.querySelector("#score");
 const status = document.querySelector("#status");
 const startButton = document.querySelector("#start");
 const stopButton = document.querySelector("#stop");
+const switchButton = document.querySelector("#switch");
 
+let facingMode = "user"; // "user"=前面 / "environment"=背面
 let recognizer;
 let stream;
 let running = false;
@@ -70,11 +72,13 @@ async function startCamera() {
 
         stream = await navigator.mediaDevices.getUserMedia({
             video: {
-                facingMode: "user"
+                facingMode: facingMode
             },
             audio: false
         });
 
+        // 前面カメラのときだけ左右反転（鏡のように表示）
+        camera.style.transform = facingMode === "user" ? "scaleX(-1)" : "none";
         camera.srcObject = stream;
         await camera.play();
 
@@ -133,8 +137,18 @@ function stopCamera() {
     result.textContent = "未認識";
     score.textContent = "";
     status.textContent = "カメラ停止中";
+    document.body.style.backgroundColor = ""; // 背景色を元に戻す
     startButton.disabled = false;
     stopButton.disabled = true;
+}
+
+// 前面・背面カメラの切り替え
+async function switchCamera() {
+    facingMode = facingMode === "user" ? "environment" : "user";
+    if (running) {
+        stopCamera();
+        await startCamera();
+    }
 }
 
     // ジェスチャーによる背景色の変更
@@ -147,4 +161,5 @@ function stopCamera() {
 
 startButton.addEventListener("click", startCamera);
 stopButton.addEventListener("click", stopCamera);
+switchButton.addEventListener("click", switchCamera);
 stopButton.disabled = true;
