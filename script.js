@@ -5,6 +5,7 @@ import {
 
 const camera = document.querySelector("#camera");
 const result = document.querySelector("#result");
+const emojiResult = document.querySelector("#emojiResult");
 const score = document.querySelector("#score");
 const status = document.querySelector("#status");
 const startButton = document.querySelector("#start");
@@ -18,7 +19,17 @@ let running = false;
 let frameId;
 let lastTime = -1;
 
-const names ={
+const emoji = {
+    Thumb_Up: "👍",
+    Thumb_Down: "👎",
+    Closed_Fist: "✊",
+    Open_Palm: "✋",
+    Pointing_Up: "👆",
+    Victory: "✌",
+    ILoveYou: "🤟"
+};
+
+const names = {
     Thumb_Up: "いいね",
     Thumb_Down: "よくないね",
     Closed_Fist: "グー",
@@ -26,8 +37,9 @@ const names ={
     Pointing_Up: "指差し",
     Victory: "ピース",
     ILoveYou: "アイラブユー",
+    None: "判定なし"
+};
 
-}
 const colors = {
     Thumb_Up: "orange",
     Thumb_Down: "black",
@@ -35,11 +47,8 @@ const colors = {
     Open_Palm: "blue",
     Pointing_Up: "purple",
     Victory: "gold",
-    ILoveYou: "pink",
-
-}
-
-
+    ILoveYou: "pink"
+};
 
 // AIモデルの準備
 async function setupAI() {
@@ -109,13 +118,17 @@ function detectGesture() {
         const hand = prediction.gestures[0]?.[0];
 
         if (hand) {
-            // 認識結果を表示
-            result.textContent = names[hand.categoryName] || hand.categoryName;
+            const gesture = hand.categoryName;
+
+            // 認識結果を表示（日本語名・絵文字・スコア）
+            result.textContent = names[gesture] || gesture;
+            emojiResult.textContent = emoji[gesture] || "";
             score.textContent = Math.round(hand.score * 100) + "%";
 
-            changeBackground(hand.categoryName)
+            changeBackground(gesture);
         } else {
             result.textContent = "未認識";
+            emojiResult.textContent = "";
             score.textContent = "";
         }
     }
@@ -135,6 +148,7 @@ function stopCamera() {
 
     camera.srcObject = null;
     result.textContent = "未認識";
+    emojiResult.textContent = "";
     score.textContent = "";
     status.textContent = "カメラ停止中";
     document.body.style.backgroundColor = ""; // 背景色を元に戻す
@@ -151,13 +165,13 @@ async function switchCamera() {
     }
 }
 
-    // ジェスチャーによる背景色の変更
-    function changeBackground(gesture) {
-        const color = colors[gesture];
-        if (color) {
-            document.body.style.backgroundColor =  color;
-        }
+// ジェスチャーによる背景色の変更
+function changeBackground(gesture) {
+    const color = colors[gesture];
+    if (color) {
+        document.body.style.backgroundColor = color;
     }
+}
 
 startButton.addEventListener("click", startCamera);
 stopButton.addEventListener("click", stopCamera);
